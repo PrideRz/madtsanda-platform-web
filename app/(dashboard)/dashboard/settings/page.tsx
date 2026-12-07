@@ -72,7 +72,7 @@ export default function SettingsPage() {
             <div className="flex items-center justify-between p-3.5 rounded-xl bg-muted/40 border border-border/40">
               <div>
                 <p className="text-sm font-semibold">Enkripsi Sesi</p>
-                <p className="text-xs text-muted-foreground">Token JWT aman dengan Better Auth</p>
+                <p className="text-xs text-muted-foreground">Token akses API dilindungi dan dikelola oleh layanan autentikasi</p>
               </div>
               <Badge variant="outline" className="text-xs bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800">
                 Aktif
@@ -80,7 +80,7 @@ export default function SettingsPage() {
             </div>
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-              <span>Autentikasi terenkripsi SSL/TLS end-to-end</span>
+              <span>Gunakan HTTPS untuk melindungi lalu lintas data saat mengakses platform</span>
             </div>
           </CardContent>
         </Card>
@@ -93,16 +93,16 @@ export default function SettingsPage() {
                 <Bell className="w-5 h-5" />
               </div>
               <div>
-                <CardTitle className="text-lg">Kanal Notifikasi</CardTitle>
+              <CardTitle className="text-lg">Informasi Sistem</CardTitle>
                 <CardDescription className="text-xs">
-                  Pemberitahuan perubahan data akademik dan pengumuman
+                  Ringkasan layanan yang tersedia pada platform
                 </CardDescription>
               </div>
             </div>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Notifikasi pembaruan berita, status verifikasi karya ilmiah (Research), dan ketersediaan buku (Digital Library) akan dikirimkan langsung ke dashboard akun Anda.
+              Akses berita, karya ilmiah, perpustakaan digital, dan layanan akademik tersedia melalui menu sesuai peran akun Anda.
             </p>
           </CardContent>
         </Card>

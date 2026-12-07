@@ -18,6 +18,13 @@ export default async function Page() {
   }
 
   const isStudent = student?.data;
+  const roleLabel = {
+    admin: "Admin",
+    administrator: "Administrator",
+    super_user: "Master",
+    student: "Siswa",
+    teacher: "Guru",
+  }[user.data.role] ?? user.data.role;
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-4">
@@ -39,17 +46,17 @@ export default async function Page() {
             {user.data.email}
           </p>
           <Badge className="text-md px-3 py-1 capitalize">
-            {user.data.role}
+            {roleLabel}
           </Badge>
         </CardHeader>
         <CardContent className="p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
             <div className="space-y-2">
-              <Label htmlFor="userId">User ID</Label>
+              <Label htmlFor="userId">ID pengguna</Label>
               <Input id="userId" value={user.data.id} readOnly />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="createdAt">Joined On</Label>
+              <Label htmlFor="createdAt">Bergabung sejak</Label>
               <Input
                 id="createdAt"
                 value={new Date(user.data.createdAt).toLocaleDateString()}
@@ -68,7 +75,7 @@ export default async function Page() {
                   <Input id="nisn" value={student.data.nisn} readOnly />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="gender">Gender</Label>
+                  <Label htmlFor="gender">Jenis kelamin</Label>
                   <Input
                     id="gender"
                     value={
@@ -78,19 +85,19 @@ export default async function Page() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="phone">Phone</Label>
+                  <Label htmlFor="phone">Nomor telepon</Label>
                   <Input id="phone" value={student.data.phone} readOnly />
                 </div>
                 <div className="space-y-2 col-span-1 md:col-span-2">
-                  <Label htmlFor="address">Address</Label>
+                  <Label htmlFor="address">Alamat</Label>
                   <Input id="address" value={student.data.address} readOnly />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="grade">Grade</Label>
+                  <Label htmlFor="grade">Tingkat</Label>
                   <Input id="grade" value={student.data.grade} readOnly />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="class">Class</Label>
+                  <Label htmlFor="class">Kelas</Label>
                   <Input id="class" value={student.data.class} readOnly />
                 </div>
                 <div className="space-y-2">

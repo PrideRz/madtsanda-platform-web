@@ -38,16 +38,16 @@ export function DeleteNews({ id }: { id: string }) {
           </AlertDialogMedia>
           <AlertDialogTitle>Apakah Anda yakin untuk menghapus berita ini?</AlertDialogTitle>
           <AlertDialogDescription>
-            Aksi ini tidak dapat dibatalkan setelah dilakukan. pertimbangkan ulang apakah Anda yakin untuk menghapus berita ini.
+            Berita yang dihapus tidak dapat dipulihkan. Pastikan berita yang dipilih sudah benar.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
+          <AlertDialogCancel variant="outline">Batal</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async () => handleDelete()}
           >
-            Delete
+            Hapus
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

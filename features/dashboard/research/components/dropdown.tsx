@@ -23,11 +23,11 @@ export function DropdownResearch({ id }: { id: string }) {
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-40" align="start">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+          <DropdownMenuLabel>Tindakan</DropdownMenuLabel>
           <DropdownMenuItem asChild>
             <Link href={`/dashboard/research/edit/${id}`} className="flex flex-row items-center gap-2 cursor-pointer w-full text-left">
               <Pencil className="size-4" />
-              Edit Paper
+              Edit penelitian
             </Link>
           </DropdownMenuItem>
           <DeleteResearch id={id} />

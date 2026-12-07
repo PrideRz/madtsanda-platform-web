@@ -104,9 +104,9 @@ export const DropzoneInput = React.forwardRef<
         <div className="mb-2 bg-muted rounded-full p-3">
           <Upload className={cn("h-5 w-5", isInvalid ? "text-red-500" : "text-muted-foreground")} />
         </div>
-        <p className="text-sm font-medium">Upload image</p>
+        <p className="text-sm font-medium">Unggah gambar</p>
         <p className="text-sm text-muted-foreground mt-1">
-          Drag and drop or <span className="text-primary font-medium">click to browse</span>
+          Seret dan lepas, atau <span className="text-primary font-medium">pilih dari perangkat</span>
         </p>
         <p className="mt-2 text-xs text-muted-foreground">
           Maks. {maxSizeMB}MB

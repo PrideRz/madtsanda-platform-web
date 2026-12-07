@@ -27,7 +27,7 @@ export function DeleteResearch({ id }: { id: string }) {
     <AlertDialog>
       <AlertDialogTrigger asChild>
         <Button variant="destructive" className="flex w-full flex-row items-center gap-2 mt-1" size={'sm'}>
-          Hapus Paper
+          Hapus penelitian
           <Trash className="size-4" />
         </Button>
       </AlertDialogTrigger>
@@ -36,18 +36,18 @@ export function DeleteResearch({ id }: { id: string }) {
           <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
             <Trash2Icon />
           </AlertDialogMedia>
-          <AlertDialogTitle>Apakah Anda yakin untuk menghapus paper ini?</AlertDialogTitle>
+          <AlertDialogTitle>Hapus penelitian ini?</AlertDialogTitle>
           <AlertDialogDescription>
-            Aksi ini tidak dapat dibatalkan setelah dilakukan. pertimbangkan ulang apakah Anda yakin untuk menghapus paper ini.
+            Penelitian yang dihapus tidak dapat dipulihkan. Pastikan data yang dipilih sudah benar.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
+          <AlertDialogCancel variant="outline">Batal</AlertDialogCancel>
           <AlertDialogAction
             variant="destructive"
             onClick={async () => handleDelete()}
           >
-            Delete
+            Hapus
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

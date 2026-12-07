@@ -69,7 +69,7 @@ export default function ResearchClient({ initialData }: { initialData: ResearchP
             <ResearchCard key={research.id} research={research} />
           ))
         ) : (
-          <div className="col-span-full text-center py-20 text-zinc-400">No research found.</div>
+          <div className="col-span-full py-20 text-center text-zinc-400">Belum ada penelitian yang sesuai.</div>
         )}
       </div>
 

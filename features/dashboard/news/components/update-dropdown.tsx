@@ -26,7 +26,7 @@ export function UpdateDropdown({ id }: { id: string }) {
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-40" align="start">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+          <DropdownMenuLabel>Tindakan</DropdownMenuLabel>
           <DeleteNews id={id} />
         </DropdownMenuGroup>
       </DropdownMenuContent>

@@ -133,7 +133,7 @@ export function ResearchEditor({
         <FieldLegend className="text-2xl font-semibold">
           Detail Penelitian
         </FieldLegend>
-        <FieldDescription>Maksimal ukuran file adalah 50MB.</FieldDescription>
+        <FieldDescription>Ukuran file PDF maksimal 15 MB.</FieldDescription>
 
         <FieldGroup>
           {/* TITLE */}
