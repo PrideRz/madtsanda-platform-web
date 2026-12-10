@@ -55,6 +55,13 @@ export interface PopupItem {
   updatedAt: string;
 }
 
+export interface PopupApiItem
+  extends Omit<PopupItem, "isActive" | "showTitle" | "showDescription"> {
+  isActive: boolean | 0 | 1;
+  showTitle: boolean | 0 | 1;
+  showDescription: boolean | 0 | 1;
+}
+
 export interface PopupCreateDTO {
   title: string;
   description?: string;
@@ -72,9 +79,9 @@ export interface PopupStatusDTO {
 }
 
 export interface PopupListResponseDTO {
-  data: PopupItem[];
+  data: PopupApiItem[];
 }
 
 export interface PopupItemResponseDTO {
-  data: PopupItem;
+  data: PopupApiItem;
 }
