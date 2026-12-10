@@ -1,6 +1,6 @@
 import z from "zod";
 
-const MAX_POPUP_IMAGE_SIZE = 10 * 1024 * 1024;
+const MAX_POPUP_IMAGE_SIZE = 3 * 1024 * 1024;
 const ACCEPTED_POPUP_IMAGE_TYPES = [
   "image/jpeg",
   "image/jpg",
@@ -20,7 +20,7 @@ export const PopupCreateSchema = z.object({
       if (!files) return true;
       const file = files instanceof File ? files : (files as FileList)?.[0];
       return !file || file.size <= MAX_POPUP_IMAGE_SIZE;
-    }, "Ukuran gambar maksimal 10MB.")
+    }, "Ukuran gambar maksimal 3MB.")
     .refine((files) => {
       if (!files) return true;
       const file = files instanceof File ? files : (files as FileList)?.[0];

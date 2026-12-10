@@ -148,7 +148,7 @@ export function PopupManager({ initialItems }: { initialItems: PopupItem[] }) {
                     >
                       <Upload className="size-6 text-muted-foreground" />
                       <span className="text-sm font-medium">Pilih gambar popup</span>
-                      <span className="text-xs text-muted-foreground">JPG, PNG, WEBP, maksimal 10MB</span>
+                      <span className="text-xs text-muted-foreground">JPG, PNG, WEBP, maksimal 3MB</span>
                       <input
                         id="popup-image"
                         type="file"
