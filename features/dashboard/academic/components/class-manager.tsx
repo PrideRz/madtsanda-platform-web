@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import QRCode from "qrcode";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -18,7 +19,7 @@ function ClassQr({ schoolClass }: { schoolClass: AcademicClass }) {
       .catch(() => setImage(""));
   }, [schoolClass.id, schoolClass.qrToken]);
   if (!image) return <p className="text-xs text-muted-foreground">QR belum tersedia.</p>;
-  return <img src={image} alt={`QR jurnal kelas ${schoolClass.name}`} width={220} height={220} className="rounded border bg-white p-2" />;
+  return <Image src={image} alt={`QR jurnal kelas ${schoolClass.name}`} width={220} height={220} className="rounded border bg-white p-2" />;
 }
 
 export function ClassManager({ initialClasses, initialSubjects, teachers }: { initialClasses: AcademicClass[]; initialSubjects: Subject[]; teachers: TeacherChoice[] }) {

@@ -16,7 +16,7 @@ import {
 import { ShinyButton } from "@/components/ui/shiny-button";
 
 export default function Rapot() {
-    const rdmUrl = "https://rdm.mtsn2kotakediri.sch.id/";
+    const rdmUrl = "https://mtsn2kotakediri.rdmasli.cloud/";
 
     return (
         <div className="relative min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 transition-colors duration-300 overflow-hidden">

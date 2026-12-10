@@ -25,6 +25,8 @@ type LocalPopup = {
   id: string;
   title: string;
   description: string | null;
+  showTitle: boolean;
+  showDescription: boolean;
   imageUrl: string | null;
   imageKey: string | null;
   buttonLabel: string | null;
@@ -137,7 +139,13 @@ async function readPopups(): Promise<LocalPopup[]> {
   try {
     const value = await readFile(popupStorePath, "utf8");
     const parsed = JSON.parse(value);
-    return Array.isArray(parsed) ? (parsed as LocalPopup[]) : [];
+    return Array.isArray(parsed)
+      ? (parsed as Partial<LocalPopup>[]).map((popup) => ({
+          ...popup,
+          showTitle: popup.showTitle !== false,
+          showDescription: popup.showDescription !== false,
+        } as LocalPopup))
+      : [];
   } catch {
     return [];
   }
@@ -163,6 +171,8 @@ function popupFromForm(form: FormData, existing?: LocalPopup): LocalPopup {
     id: existing?.id ?? randomUUID(),
     title: formText(form, "title") || existing?.title || "Popup lokal",
     description: formText(form, "description") || existing?.description || null,
+    showTitle: formText(form, "showTitle") !== "false",
+    showDescription: formText(form, "showDescription") !== "false",
     imageUrl: existing?.imageUrl ?? null,
     imageKey: existing?.imageKey ?? null,
     buttonLabel: formText(form, "buttonLabel") || existing?.buttonLabel || null,

@@ -45,6 +45,8 @@ export async function createPopupService(
     const formData = new FormData();
     formData.append("title", data.title);
     formData.append("description", data.description || "");
+    formData.append("showTitle", String(data.showTitle));
+    formData.append("showDescription", String(data.showDescription));
     formData.append("buttonLabel", data.buttonLabel || "");
     formData.append("buttonUrl", data.buttonUrl || "");
     formData.append("isActive", String(data.isActive));

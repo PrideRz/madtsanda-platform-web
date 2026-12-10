@@ -21,6 +21,8 @@ export function PopupManager({ initialItems }: { initialItems: PopupItem[] }) {
     defaultValues: {
       title: "",
       description: "",
+      showTitle: true,
+      showDescription: true,
       image: null,
       buttonLabel: "",
       buttonUrl: "",
@@ -39,6 +41,8 @@ export function PopupManager({ initialItems }: { initialItems: PopupItem[] }) {
       const result = await createPopupService({
         title: values.title,
         description: values.description,
+        showTitle: values.showTitle,
+        showDescription: values.showDescription,
         image: file,
         buttonLabel: values.buttonLabel,
         buttonUrl: values.buttonUrl,
@@ -98,6 +102,37 @@ export function PopupManager({ initialItems }: { initialItems: PopupItem[] }) {
               {form.formState.errors.description && (
                 <p className="text-xs text-destructive">{form.formState.errors.description.message}</p>
               )}
+            </div>
+
+            <div className="flex flex-wrap gap-6 md:col-span-2">
+              <Controller
+                name="showTitle"
+                control={form.control}
+                render={({ field }) => (
+                  <div className="flex items-center gap-3">
+                    <Switch
+                      id="popup-show-title"
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                    <Label htmlFor="popup-show-title">Tampilkan judul</Label>
+                  </div>
+                )}
+              />
+              <Controller
+                name="showDescription"
+                control={form.control}
+                render={({ field }) => (
+                  <div className="flex items-center gap-3">
+                    <Switch
+                      id="popup-show-description"
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                    <Label htmlFor="popup-show-description">Tampilkan teks</Label>
+                  </div>
+                )}
+              />
             </div>
 
             <div className="space-y-2 md:col-span-2">

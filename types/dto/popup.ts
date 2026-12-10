@@ -11,6 +11,8 @@ const ACCEPTED_POPUP_IMAGE_TYPES = [
 export const PopupCreateSchema = z.object({
   title: z.string().trim().min(1, "Judul popup wajib diisi."),
   description: z.string().trim().max(500, "Teks maksimal 500 karakter.").optional(),
+  showTitle: z.boolean(),
+  showDescription: z.boolean(),
   image: z
     .unknown()
     .nullable()
@@ -41,6 +43,8 @@ export interface PopupItem {
   id: string;
   title: string;
   description: string | null;
+  showTitle: boolean;
+  showDescription: boolean;
   imageUrl: string | null;
   imageKey: string | null;
   buttonLabel: string | null;
@@ -54,6 +58,8 @@ export interface PopupItem {
 export interface PopupCreateDTO {
   title: string;
   description?: string;
+  showTitle: boolean;
+  showDescription: boolean;
   image?: File | null;
   buttonLabel?: string;
   buttonUrl?: string;

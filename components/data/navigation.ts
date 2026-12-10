@@ -75,7 +75,7 @@ export const services = [
   }
 ];
 
-const ziPpid = [
+const zonaIntegritas = [
   {
     label: "Eviden",
     description: "Eviden pembangunan ZI menuju WBK dan layanan bersih.",
@@ -130,37 +130,33 @@ const ziPpid = [
       },
     ],
   },
+];
+
+const ppid = [
   {
-    label: "PPID",
-    description: "Profil, struktur, visi misi, dan tugas layanan informasi publik.",
-    href: "/ppid",
-    children: [
-      {
-        label: "Profil PPID",
-        description: "Profil Pejabat Pengelola Informasi dan Dokumentasi.",
-        href: "/ppid/profil-ppid",
-      },
-      {
-        label: "Struktur PPID",
-        description: "Struktur pengelolaan layanan informasi publik.",
-        href: "/ppid/struktur-ppid",
-      },
-      {
-        label: "Visi Misi Moto PPID",
-        description: "Arah, misi, dan moto layanan PPID.",
-        href: "/ppid/visi-misi-moto-ppid",
-      },
-      {
-        label: "Tujuan dan Fungsi PPID",
-        description: "Tujuan dan fungsi pengelolaan informasi publik.",
-        href: "/ppid/tujuan-fungsi-ppid",
-      },
-      {
-        label: "SK PPID",
-        description: "Surat keputusan pengelolaan layanan PPID.",
-        href: "/ppid/sk-ppid",
-      },
-    ],
+    label: "Profil PPID",
+    description: "Profil Pejabat Pengelola Informasi dan Dokumentasi.",
+    href: "/ppid/profil-ppid",
+  },
+  {
+    label: "Struktur PPID",
+    description: "Struktur pengelolaan layanan informasi publik.",
+    href: "/ppid/struktur-ppid",
+  },
+  {
+    label: "Visi Misi Moto PPID",
+    description: "Arah, misi, dan moto layanan PPID.",
+    href: "/ppid/visi-misi-moto-ppid",
+  },
+  {
+    label: "Tujuan dan Fungsi PPID",
+    description: "Tujuan dan fungsi pengelolaan informasi publik.",
+    href: "/ppid/tujuan-fungsi-ppid",
+  },
+  {
+    label: "SK PPID",
+    description: "Surat keputusan pengelolaan layanan PPID.",
+    href: "/ppid/sk-ppid",
   },
 ];
 
@@ -182,8 +178,13 @@ export const navigationData: NavigationSection[] = [
   },
   {
     label: "Zona Integritas",
-    description: "Zona Integritas dan layanan informasi publik madrasah.",
-    items: ziPpid,
+    description: "Zona Integritas dan layanan pengaduan madrasah.",
+    items: zonaIntegritas,
+  },
+  {
+    label: "PPID",
+    description: "Layanan informasi publik madrasah.",
+    items: ppid,
   },
   {
     label: "Organisasi",

@@ -26,11 +26,14 @@ export function PopupSlideshow({ items }: { items: PopupItem[] }) {
 
   const activeItem = items[activeIndex] ?? items[0];
   const hasImage = Boolean(activeItem.imageUrl);
-  const hasDescription = Boolean(activeItem.description?.trim());
+  const hasTitle = activeItem.showTitle !== false && Boolean(activeItem.title?.trim());
+  const hasDescription =
+    activeItem.showDescription !== false && Boolean(activeItem.description?.trim());
   const hasButton = Boolean(
     activeItem.buttonLabel?.trim() && activeItem.buttonUrl?.trim(),
   );
   const hasDetails = hasDescription || hasButton;
+  const isImageOnly = hasImage && !hasDetails;
   const isExternalUrl = Boolean(
     activeItem.buttonUrl && /^https?:\/\//.test(activeItem.buttonUrl),
   );
@@ -107,7 +110,11 @@ export function PopupSlideshow({ items }: { items: PopupItem[] }) {
       <motion.div
         initial={{ opacity: 0, y: 20, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        className="relative z-10 w-full max-w-3xl overflow-hidden rounded-lg bg-white shadow-2xl dark:bg-zinc-950"
+        className={`relative z-10 overflow-hidden shadow-2xl ${
+          isImageOnly
+            ? "w-fit max-w-[calc(100vw-2rem)] rounded-lg bg-transparent"
+            : "w-full max-w-3xl rounded-lg bg-white dark:bg-zinc-950"
+        }`}
       >
         <button
           type="button"
@@ -119,33 +126,49 @@ export function PopupSlideshow({ items }: { items: PopupItem[] }) {
         </button>
 
         <div
-          className={`grid max-h-[min(760px,calc(100dvh-2rem))] overflow-y-auto ${
-            hasDetails ? "md:grid-cols-[1.1fr_0.9fr]" : "grid-cols-1"
-          }`}
+          className={
+            isImageOnly
+              ? "relative flex max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] items-center justify-center overflow-hidden"
+              : `grid max-h-[min(760px,calc(100dvh-2rem))] overflow-y-auto ${
+                  hasDetails ? "md:grid-cols-[1.1fr_0.9fr]" : "grid-cols-1"
+                }`
+          }
         >
           <div
             className={`relative bg-zinc-100 dark:bg-zinc-900 ${
-              hasDetails
+              isImageOnly
+                ? "flex max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] items-center justify-center bg-transparent"
+                : hasDetails
                 ? "min-h-64 md:min-h-[420px]"
                 : "min-h-[min(560px,calc(100dvh-2rem))]"
             }`}
           >
             {hasImage ? (
-              <Image
-                src={activeItem.imageUrl as string}
-                alt={activeItem.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 55vw"
-                unoptimized
-                className="object-cover"
-              />
+              isImageOnly ? (
+                // Intrinsic sizing keeps the popup free of artificial side gutters.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={activeItem.imageUrl as string}
+                  alt={activeItem.title}
+                  className="block h-auto max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] w-auto object-contain"
+                />
+              ) : (
+                <Image
+                  src={activeItem.imageUrl as string}
+                  alt={activeItem.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 55vw"
+                  unoptimized
+                  className="object-contain"
+                />
+              )
             ) : (
               <div className="flex h-full min-h-64 items-center justify-center bg-linear-to-br from-emerald-500 to-teal-700 p-8 text-center text-white md:min-h-[420px]">
-                <span className="text-3xl font-black">{activeItem.title}</span>
+                {hasTitle && <span className="text-3xl font-black">{activeItem.title}</span>}
               </div>
             )}
 
-            {!hasDetails && hasImage && activeItem.title && (
+            {!hasDetails && hasImage && hasTitle && (
               <div
                 className={`absolute inset-x-0 ${navigation ? "bottom-16" : "bottom-0"} bg-linear-to-t from-black/75 to-transparent p-6 pt-16 text-white`}
               >
@@ -171,10 +194,12 @@ export function PopupSlideshow({ items }: { items: PopupItem[] }) {
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-emerald-600 dark:text-emerald-300">
                   Pengumuman
                 </p>
-                <h2 className="mt-3 text-2xl font-black tracking-tight md:text-3xl">
-                  {activeItem.title}
-                </h2>
-                {activeItem.description && (
+                {hasTitle && (
+                  <h2 className="mt-3 text-2xl font-black tracking-tight md:text-3xl">
+                    {activeItem.title}
+                  </h2>
+                )}
+                {hasDescription && activeItem.description && (
                   <p className="mt-4 whitespace-pre-line text-sm leading-7 text-zinc-600 dark:text-zinc-400">
                     {activeItem.description}
                   </p>

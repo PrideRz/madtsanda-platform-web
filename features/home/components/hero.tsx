@@ -11,7 +11,7 @@ import { EntranceLoader } from "@/components/animation/entrance-loader";
 const heroImages = [
   "paseban-1.jpg",
   "paseban-2.jpg",
-  "foto-siswa3.jpg",
+  "foto-siswa3.JPG",
   "paskibra2.jpeg",
 ];
 

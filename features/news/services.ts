@@ -62,14 +62,15 @@ export async function getAllNewsCategoryService(): Promise<
     NewsCategoryDTO[] | null
 > {
     try {
-        const response = await request<NewsCategoryDTO[]>(`/news/category`, {
+        const response = await request<NewsCategoryDTO[] | { data?: NewsCategoryDTO[] } | null>(`/news/category`, {
             method: "GET",
             next: {
                 revalidate: 3600,
                 tags: ["news-categories"],
             },
         });
-        return response;
+        if (Array.isArray(response)) return response;
+        return Array.isArray(response?.data) ? response.data : [];
     } catch (error: unknown) {
         logger.error(errorFormat(error));
         return null;
