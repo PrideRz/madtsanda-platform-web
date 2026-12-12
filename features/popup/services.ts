@@ -5,29 +5,19 @@ import { httpClient } from "@/lib/http/client";
 import logger from "@/lib/logger";
 import { errorFormat } from "@/lib/error";
 import type {
-  PopupApiItem,
   PopupCreateDTO,
   PopupItem,
   PopupStatusDTO,
 } from "@/types/dto/popup";
 
-function normalizePopupItem(item: PopupApiItem): PopupItem {
-  return {
-    ...item,
-    isActive: item.isActive === true || item.isActive === 1,
-    showTitle: item.showTitle === true || item.showTitle === 1,
-    showDescription: item.showDescription === true || item.showDescription === 1,
-  };
-}
-
 export async function getActivePopupsService(): Promise<PopupItem[]> {
   try {
-    const result = await httpClient<PopupApiItem[]>("/popup/active", {
+    const result = await httpClient<PopupItem[]>("/popup/active", {
       method: "GET",
       cache: "no-store",
     });
 
-    return result.ok ? result.data.map(normalizePopupItem) : [];
+    return result.ok ? result.data : [];
   } catch (error: unknown) {
     logger.error(errorFormat(error));
     return [];
@@ -36,12 +26,12 @@ export async function getActivePopupsService(): Promise<PopupItem[]> {
 
 export async function getAllPopupsService(): Promise<PopupItem[]> {
   try {
-    const result = await httpClient<PopupApiItem[]>("/popup", {
+    const result = await httpClient<PopupItem[]>("/popup", {
       method: "GET",
       cache: "no-store",
     });
 
-    return result.ok ? result.data.map(normalizePopupItem) : [];
+    return result.ok ? result.data : [];
   } catch (error: unknown) {
     logger.error(errorFormat(error));
     return [];
@@ -66,7 +56,7 @@ export async function createPopupService(
       formData.append("image", data.image);
     }
 
-    const result = await httpClient<PopupApiItem>("/popup", {
+    const result = await httpClient<PopupItem>("/popup", {
       method: "POST",
       body: formData,
     });
@@ -87,7 +77,7 @@ export async function createPopupService(
     return {
       success: true,
       message: result.message || "Popup berhasil disimpan.",
-      data: normalizePopupItem(result.data),
+      data: result.data,
     };
   } catch (error: unknown) {
     logger.error(errorFormat(error));
@@ -104,7 +94,7 @@ export async function updatePopupStatusService(
   data: PopupStatusDTO,
 ): Promise<boolean> {
   try {
-    const result = await httpClient<PopupApiItem>(`/popup/${id}/status`, {
+    const result = await httpClient<PopupItem>(`/popup/${id}/status`, {
       method: "PATCH",
       body: data,
     });
@@ -124,7 +114,7 @@ export async function updatePopupStatusService(
 
 export async function deletePopupService(id: string): Promise<boolean> {
   try {
-    const result = await httpClient<PopupApiItem>(`/popup/${id}`, {
+    const result = await httpClient<PopupItem>(`/popup/${id}`, {
       method: "DELETE",
     });
 
