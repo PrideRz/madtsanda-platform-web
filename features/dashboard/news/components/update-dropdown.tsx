@@ -5,10 +5,12 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
+  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { MoreVertical } from "lucide-react";
+import { MoreVertical, Pencil } from "lucide-react";
+import Link from "next/link";
 import { DeleteNews } from "./delete-news";
 
 export function UpdateDropdown({ id }: { id: string }) {
@@ -27,6 +29,15 @@ export function UpdateDropdown({ id }: { id: string }) {
       <DropdownMenuContent className="w-40" align="start">
         <DropdownMenuGroup>
           <DropdownMenuLabel>Tindakan</DropdownMenuLabel>
+          <DropdownMenuItem asChild>
+            <Link
+              href={`/dashboard/news/edit/${id}`}
+              className="flex w-full cursor-pointer items-center gap-2"
+            >
+              <Pencil className="size-4" />
+              Edit berita
+            </Link>
+          </DropdownMenuItem>
           <DeleteNews id={id} />
         </DropdownMenuGroup>
       </DropdownMenuContent>

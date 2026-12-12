@@ -56,7 +56,7 @@ const popupImageTypes = {
   "image/png": "png",
   "image/webp": "webp",
 } as const;
-const popupImageMaxBytes = 10 * 1024 * 1024;
+const popupImageMaxBytes = 3 * 1024 * 1024;
 
 function json(body: unknown, status = 200) {
   return Response.json(body, {
@@ -170,15 +170,19 @@ function popupFromForm(form: FormData, existing?: LocalPopup): LocalPopup {
   return {
     id: existing?.id ?? randomUUID(),
     title: formText(form, "title") || existing?.title || "Popup lokal",
-    description: formText(form, "description") || existing?.description || null,
-    showTitle: formText(form, "showTitle") !== "false",
-    showDescription: formText(form, "showDescription") !== "false",
+    description: form.has("description") ? formText(form, "description") || null : existing?.description ?? null,
+    showTitle: form.has("showTitle") ? formText(form, "showTitle") !== "false" : existing?.showTitle ?? true,
+    showDescription: form.has("showDescription")
+      ? formText(form, "showDescription") !== "false"
+      : existing?.showDescription ?? true,
     imageUrl: existing?.imageUrl ?? null,
     imageKey: existing?.imageKey ?? null,
-    buttonLabel: formText(form, "buttonLabel") || existing?.buttonLabel || null,
-    buttonUrl: formText(form, "buttonUrl") || existing?.buttonUrl || null,
-    isActive: formText(form, "isActive") === "true" || existing?.isActive === true,
-    sortOrder: Number(formText(form, "sortOrder") || existing?.sortOrder || 0),
+    buttonLabel: form.has("buttonLabel") ? formText(form, "buttonLabel") || null : existing?.buttonLabel ?? null,
+    buttonUrl: form.has("buttonUrl") ? formText(form, "buttonUrl") || null : existing?.buttonUrl ?? null,
+    isActive: form.has("isActive") ? formText(form, "isActive") === "true" : existing?.isActive ?? true,
+    sortOrder: form.has("sortOrder")
+      ? Number(formText(form, "sortOrder") || 0)
+      : existing?.sortOrder ?? 0,
     createdAt: existing?.createdAt ?? now,
     updatedAt: now,
   };
@@ -541,6 +545,37 @@ async function handle(request: NextRequest) {
   }
 
   const popupIdMatch = path.match(/^popup\/([^/]+)$/);
+  if (popupIdMatch && method === "PUT") {
+    if (!getAuthenticatedUser(request)) {
+      return json({ message: "Sesi lokal tidak ditemukan." }, 401);
+    }
+
+    const popups = await readPopups();
+    const index = popups.findIndex((popup) => popup.id === popupIdMatch[1]);
+    if (index < 0) return json({ message: "Popup lokal tidak ditemukan." }, 404);
+
+    const form = await request.formData();
+    const existing = popups[index];
+    const popup = popupFromForm(form, existing);
+    let image: { imageUrl: string | null; imageKey: string | null };
+    try {
+      image = await savePopupImage(popup.id, form.get("image"));
+      if (!image.imageUrl) {
+        image = { imageUrl: existing.imageUrl, imageKey: existing.imageKey };
+      }
+    } catch (error) {
+      return json({ message: (error as Error).message }, 400);
+    }
+
+    const updated = { ...popup, ...image, updatedAt: new Date().toISOString() };
+    popups[index] = updated;
+    await writePopups(popups);
+    if (image.imageKey !== existing.imageKey) {
+      await removePopupImage(existing.imageKey);
+    }
+    return json({ data: updated, message: "Popup lokal berhasil diperbarui." });
+  }
+
   if (popupIdMatch && method === "DELETE") {
     if (!getAuthenticatedUser(request)) {
       return json({ message: "Sesi lokal tidak ditemukan." }, 401);
