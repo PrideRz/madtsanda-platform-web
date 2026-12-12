@@ -1,19 +1,14 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ImagePlus, Pencil, Trash2, Upload } from "lucide-react";
+import { ImagePlus, Trash2, Upload } from "lucide-react";
 import Image from "next/image";
-import { useState, useTransition } from "react";
+import { useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { Badge, Button, Card, CardContent, CardHeader, Input, Label, Switch, Textarea } from "@/components/ui";
-import {
-  createPopupService,
-  deletePopupService,
-  updatePopupService,
-  updatePopupStatusService,
-} from "@/features/popup/services";
+import { deletePopupService, createPopupService, updatePopupStatusService } from "@/features/popup/services";
 import { PopupCreateSchema } from "@/types/dto/popup";
 import type { PopupItem } from "@/types/dto/popup";
 
@@ -225,7 +220,6 @@ export function PopupManager({ initialItems }: { initialItems: PopupItem[] }) {
 
 function PopupManagerItem({ item }: { item: PopupItem }) {
   const [pending, startTransition] = useTransition();
-  const [editing, setEditing] = useState(false);
 
   const handleStatus = () => {
     startTransition(async () => {
@@ -255,185 +249,38 @@ function PopupManagerItem({ item }: { item: PopupItem }) {
   };
 
   return (
-    <div className="rounded-md border border-border/60 p-4">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted">
-            {item.imageUrl ? (
-              <Image
-                src={item.imageUrl}
-                alt=""
-                width={48}
-                height={48}
-                unoptimized
-                className="size-full object-cover"
-              />
-            ) : (
-              <ImagePlus className="size-5 text-muted-foreground" />
-            )}
-          </div>
-          <div className="min-w-0">
-            <p className="truncate font-semibold">{item.title}</p>
-            <p className="text-xs text-muted-foreground">Urutan {item.sortOrder}</p>
-          </div>
-          <Badge variant={item.isActive ? "default" : "outline"}>
-            {item.isActive ? "Aktif" : "Nonaktif"}
-          </Badge>
+    <div className="flex flex-col gap-4 rounded-md border border-border/60 p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-w-0 items-center gap-3">
+        <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted">
+          {item.imageUrl ? (
+            <Image
+              src={item.imageUrl}
+              alt=""
+              width={48}
+              height={48}
+              unoptimized
+              className="size-full object-cover"
+            />
+          ) : (
+            <ImagePlus className="size-5 text-muted-foreground" />
+          )}
         </div>
-        <div className="flex shrink-0 gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled={pending}
-            onClick={() => setEditing((current) => !current)}
-          >
-            <Pencil className="mr-2 size-4" />
-            {editing ? "Batal" : "Edit"}
-          </Button>
-          <Button type="button" variant="outline" size="sm" disabled={pending} onClick={handleStatus}>
-            {item.isActive ? "Nonaktifkan" : "Aktifkan"}
-          </Button>
-          <Button type="button" variant="destructive" size="icon" disabled={pending} onClick={handleDelete} aria-label={`Hapus ${item.title}`}>
-            <Trash2 className="size-4" />
-          </Button>
+        <div className="min-w-0">
+          <p className="truncate font-semibold">{item.title}</p>
+          <p className="text-xs text-muted-foreground">Urutan {item.sortOrder}</p>
         </div>
+        <Badge variant={item.isActive ? "default" : "outline"}>
+          {item.isActive ? "Aktif" : "Nonaktif"}
+        </Badge>
       </div>
-      {editing && <PopupEditForm item={item} onCancel={() => setEditing(false)} />}
+      <div className="flex shrink-0 gap-2">
+        <Button type="button" variant="outline" size="sm" disabled={pending} onClick={handleStatus}>
+          {item.isActive ? "Nonaktifkan" : "Aktifkan"}
+        </Button>
+        <Button type="button" variant="destructive" size="icon" disabled={pending} onClick={handleDelete} aria-label={`Hapus ${item.title}`}>
+          <Trash2 className="size-4" />
+        </Button>
+      </div>
     </div>
-  );
-}
-
-function PopupEditForm({ item, onCancel }: { item: PopupItem; onCancel: () => void }) {
-  const [pending, startTransition] = useTransition();
-  const form = useForm<PopupFormValues>({
-    resolver: zodResolver(PopupCreateSchema),
-    defaultValues: {
-      title: item.title,
-      description: item.description ?? "",
-      showTitle: item.showTitle,
-      showDescription: item.showDescription,
-      image: null,
-      buttonLabel: item.buttonLabel ?? "",
-      buttonUrl: item.buttonUrl ?? "",
-      isActive: item.isActive,
-      sortOrder: item.sortOrder,
-    },
-  });
-
-  const onSubmit = (values: PopupFormValues) => {
-    startTransition(async () => {
-      const file = values.image instanceof File
-        ? values.image
-        : values.image instanceof FileList
-          ? values.image[0]
-          : null;
-      const success = await updatePopupService(item.id, {
-        title: values.title,
-        description: values.description,
-        showTitle: values.showTitle,
-        showDescription: values.showDescription,
-        image: file,
-        buttonLabel: values.buttonLabel,
-        buttonUrl: values.buttonUrl,
-        isActive: values.isActive,
-        sortOrder: values.sortOrder,
-      });
-
-      if (!success) {
-        toast.error("Popup gagal diperbarui.");
-        return;
-      }
-
-      toast.success("Popup berhasil diperbarui.");
-      window.location.reload();
-    });
-  };
-
-  return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="mt-5 grid gap-5 border-t pt-5 md:grid-cols-2">
-      <div className="space-y-2">
-        <Label htmlFor={`popup-edit-title-${item.id}`}>Judul</Label>
-        <Input id={`popup-edit-title-${item.id}`} {...form.register("title")} />
-        {form.formState.errors.title && (
-          <p className="text-xs text-destructive">{form.formState.errors.title.message}</p>
-        )}
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor={`popup-edit-sort-${item.id}`}>Urutan tampil</Label>
-        <Input id={`popup-edit-sort-${item.id}`} type="number" {...form.register("sortOrder", { valueAsNumber: true })} />
-      </div>
-      <div className="space-y-2 md:col-span-2">
-        <Label htmlFor={`popup-edit-description-${item.id}`}>Teks popup</Label>
-        <Textarea id={`popup-edit-description-${item.id}`} {...form.register("description")} />
-      </div>
-      <div className="flex flex-wrap gap-6 md:col-span-2">
-        <Controller
-          name="showTitle"
-          control={form.control}
-          render={({ field }) => (
-            <div className="flex items-center gap-3">
-              <Switch checked={field.value} onCheckedChange={field.onChange} />
-              <Label>Tampilkan judul</Label>
-            </div>
-          )}
-        />
-        <Controller
-          name="showDescription"
-          control={form.control}
-          render={({ field }) => (
-            <div className="flex items-center gap-3">
-              <Switch checked={field.value} onCheckedChange={field.onChange} />
-              <Label>Tampilkan teks</Label>
-            </div>
-          )}
-        />
-      </div>
-      <div className="space-y-2 md:col-span-2">
-        <Label htmlFor={`popup-edit-image-${item.id}`}>Ganti gambar (opsional)</Label>
-        <Controller
-          name="image"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <>
-              <Input
-                id={`popup-edit-image-${item.id}`}
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={(event) => field.onChange(event.target.files)}
-              />
-              {fieldState.error && (
-                <p className="text-xs text-destructive">{fieldState.error.message}</p>
-              )}
-            </>
-          )}
-        />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor={`popup-edit-label-${item.id}`}>Label tombol</Label>
-        <Input id={`popup-edit-label-${item.id}`} {...form.register("buttonLabel")} />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor={`popup-edit-url-${item.id}`}>URL tombol</Label>
-        <Input id={`popup-edit-url-${item.id}`} {...form.register("buttonUrl")} />
-        {form.formState.errors.buttonUrl && (
-          <p className="text-xs text-destructive">{form.formState.errors.buttonUrl.message}</p>
-        )}
-      </div>
-      <div className="flex items-center gap-3 md:col-span-2">
-        <Controller
-          name="isActive"
-          control={form.control}
-          render={({ field }) => (
-            <Switch checked={field.value} onCheckedChange={field.onChange} />
-          )}
-        />
-        <Label>Popup aktif</Label>
-      </div>
-      <div className="flex justify-end gap-2 md:col-span-2">
-        <Button type="button" variant="outline" onClick={onCancel} disabled={pending}>Batal</Button>
-        <Button type="submit" disabled={pending}>{pending ? "Menyimpan..." : "Simpan perubahan"}</Button>
-      </div>
-    </form>
   );
 }

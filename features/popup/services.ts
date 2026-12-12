@@ -122,43 +122,6 @@ export async function updatePopupStatusService(
   }
 }
 
-export async function updatePopupService(
-  id: string,
-  data: PopupCreateDTO,
-): Promise<boolean> {
-  try {
-    const formData = new FormData();
-    formData.append("title", data.title);
-    formData.append("description", data.description || "");
-    formData.append("showTitle", String(data.showTitle));
-    formData.append("showDescription", String(data.showDescription));
-    formData.append("buttonLabel", data.buttonLabel || "");
-    formData.append("buttonUrl", data.buttonUrl || "");
-    formData.append("isActive", String(data.isActive));
-    formData.append("sortOrder", String(data.sortOrder));
-
-    if (data.image instanceof File) {
-      formData.append("image", data.image);
-    }
-
-    const result = await httpClient<PopupApiItem>(`/popup/${id}`, {
-      method: "PUT",
-      body: formData,
-    });
-
-    if (!result.ok) return false;
-
-    revalidateTag("popups", "default");
-    revalidatePath("/");
-    revalidatePath("/dashboard");
-    revalidatePath("/dashboard/popup");
-    return true;
-  } catch (error: unknown) {
-    logger.error(errorFormat(error));
-    return false;
-  }
-}
-
 export async function deletePopupService(id: string): Promise<boolean> {
   try {
     const result = await httpClient<PopupApiItem>(`/popup/${id}`, {
