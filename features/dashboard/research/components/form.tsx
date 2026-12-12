@@ -225,15 +225,15 @@ export function ResearchEditor({
               return (
                 <Field>
                   <FieldLabel>
-                    File Dokumen (PDF/DOC)
+                    File Dokumen (PDF)
                     <Badge variant="secondary" className="ml-2">
-                      Max 50MB
+                      Max 15MB
                     </Badge>
                   </FieldLabel>
                   <Input
                     {...field}
                     type="file"
-                    accept=".pdf,.doc,.docx"
+                    accept=".pdf"
                     value={undefined}
                     onChange={(e) => {
                       const files = e.target.files;

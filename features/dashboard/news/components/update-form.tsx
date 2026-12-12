@@ -238,7 +238,7 @@ export function UpdateForm({
                   ref={field.ref}
                   onChange={(files) => field.onChange(files)}
                   isInvalid={!!fieldState.error}
-                  accept="image/*"
+                  accept=".jpg,.jpeg,.png,.webp"
                   maxSizeMB={NEWS_IMAGE_MAX_SIZE_MB}
                   multiple={false}
                 />

@@ -1,14 +1,8 @@
 import z from "zod";
 import { UserDTO } from "./user";
 
-const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
-const ACCEPTED_MIME_TYPES = [
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  "application/x-tex",
-  "text/x-tex",
-];
+const MAX_FILE_SIZE = 15 * 1024 * 1024;
+const ACCEPTED_MIME_TYPES = ["application/pdf"];
 
 export const ResearchTagSchema = z.object({
   category: z.string().min(1, "Nama tag minimal 1 karakter"),
@@ -24,11 +18,11 @@ export const ResearchCreateSchema = z.object({
     .refine((files) => files?.length === 1, "Paper harus diunggah.")
     .refine(
       (files) => files?.[0]?.size <= MAX_FILE_SIZE,
-      "Ukuran maksimal adalah 50MB.",
+      "Ukuran maksimal adalah 15MB.",
     )
     .refine(
       (files) => ACCEPTED_MIME_TYPES.includes(files?.[0]?.type),
-      "Hanya format PDF, DOC, dan DOCX yang didukung.",
+      "Hanya format PDF yang didukung.",
     ),
 });
 
@@ -42,11 +36,11 @@ export const ResearchUpdateSchema = z.object({
     .refine((files) => files === undefined || files.length === 1, "Paper harus diunggah.")
     .refine(
       (files) => files === undefined || files[0].size <= MAX_FILE_SIZE,
-      "Ukuran maksimal adalah 50MB.",
+      "Ukuran maksimal adalah 15MB.",
     )
     .refine(
       (files) => files === undefined || ACCEPTED_MIME_TYPES.includes(files[0].type),
-      "Hanya format PDF, DOC, dan DOCX yang didukung.",
+      "Hanya format PDF yang didukung.",
     )
     .optional(),
 });

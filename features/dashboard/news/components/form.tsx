@@ -161,7 +161,7 @@ export function NewsEditor({
                     field.onChange(files);
                   }}
                   isInvalid={!!fieldState.error}
-                  accept="image/*"
+                  accept=".jpg,.jpeg,.png,.webp"
                   multiple={false}
                   maxSizeMB={NEWS_IMAGE_MAX_SIZE_MB}
                 />

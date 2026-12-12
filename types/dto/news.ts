@@ -3,7 +3,12 @@ import { NewsCategoryDTO } from "./news-category";
 import { UserDTO } from "./user";
 import { NEWS_IMAGE_MAX_SIZE_BYTES, NEWS_IMAGE_MAX_SIZE_LABEL } from "@/lib/upload";
 
-const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png"];
+const ACCEPTED_IMAGE_TYPES = [
+  "image/jpeg",
+  "image/jpg",
+  "image/png",
+  "image/webp",
+];
 
 function getFirstImageFile(files: unknown): File | null {
   if (!files) return null;
@@ -36,7 +41,7 @@ export const NewsCreateSchema = z.object({
     .refine((files) => {
       const file = getFirstImageFile(files);
       return file ? ACCEPTED_IMAGE_TYPES.includes(file.type) : false;
-    }, "Hanya format .jpg, .jpeg, dan .png yang didukung."),
+    }, "Hanya format .jpg, .jpeg, .png, dan .webp yang didukung."),
   categoryId: z.uuid(),
 });
 export const NewsUpdateSchema = z.object({
@@ -55,7 +60,7 @@ export const NewsUpdateSchema = z.object({
     .refine((files) => {
       const file = getFirstImageFile(files);
       return !file || ACCEPTED_IMAGE_TYPES.includes(file.type);
-    }, "Hanya format .jpg, .jpeg, dan .png yang didukung.")
+    }, "Hanya format .jpg, .jpeg, .png, dan .webp yang didukung.")
     .nullable(),
   categoryId: z.uuid(),
 });
